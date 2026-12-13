@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: aeropulse-drone-flight-monitoring
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: SIMULATOR_MODE
+        value: "true"
+      - key: DATABASE_NAME
+        value: khetgagan_drone
+      - key: MONGODB_URI
+        sync: false
